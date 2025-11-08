@@ -52,17 +52,17 @@ git clone https://github.com/yourusername/vscode-default.git
 cd vscode-default
 
 # Make executable
-chmod +x vscode-setup.py
+chmod +x src/vscode-setup.py
 
 # Run
-./vscode-setup.py
+./src/vscode-setup.py
 ```
 
 ### Option 2: Direct Download
 
 ```bash
 # Download the script
-curl -O https://raw.githubusercontent.com/yourusername/vscode-default/main/vscode-setup.py
+curl -O https://raw.githubusercontent.com/yourusername/vscode-default/main/src/vscode-setup.py
 
 # Make executable
 chmod +x vscode-setup.py
@@ -76,7 +76,7 @@ python3 vscode-setup.py
 **One-liner:**
 
 ```bash
-python3 vscode-setup.py
+python3 src/vscode-setup.py
 ```
 
 The script will guide you through:
