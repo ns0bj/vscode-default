@@ -1,328 +1,601 @@
-# VS Code Default Açıcı Ayarlayıcı
+# VS Code Default File Handler Setup
 
-macOS için Visual Studio Code'u varsayılan dosya açıcı olarak ayarlayan interaktif Python scripti.
+An interactive Python script for macOS that sets Visual Studio Code as the default file handler with automatic language detection and developer profile support.
 
-## Özellikler
+[![macOS](https://img.shields.io/badge/macOS-10.15%2B-blue.svg)](https://www.apple.com/macos/)
+[![Python](https://img.shields.io/badge/python-3.6%2B-blue.svg)](https://www.python.org/)
+[![VS Code](https://img.shields.io/badge/VS%20Code-Compatible-green.svg)](https://code.visualstudio.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-- **Otomatik VS Code Tespiti**: VS Code kurulumunu otomatik olarak bulur
-- **İlerleme Göstergesi**: Progress bar ile adım adım ilerleme görüntüleme
-- **Shell Tespit**: bash ve zsh otomatik tespit edilir
-- **PATH Yönetimi**: VS Code CLI'yi PATH'e otomatik ekleme
-- **20+ Meslek Profili**: Farklı developer türlerine özel dosya uzantı setleri
-- **Güvenli İşlem**: Config dosyalarını yedekleyerek güvenli değişiklik
-- **Interactive Menü**: Kullanıcı dostu soru-cevap sistemi
-- **duti Entegrasyonu**: macOS dosya ilişkilendirmelerini profesyonelce yönetme
+## Features
 
-## Gereksinimler
+- **🌍 Multi-Language Support**: Automatically detects system language (Turkish, English, Spanish, German, French, Russian, Japanese, Arabic)
+- **🔍 Auto VS Code Detection**: Automatically locates VS Code installation with manual override option
+- **📊 Progress Tracking**: Visual progress bar showing completion percentage `[####----] 50%`
+- **🐚 Shell Detection**: Automatically detects bash/zsh and configures appropriate config files
+- **⚙️ PATH Management**: Adds VS Code CLI to PATH with safe backup and duplicate prevention
+- **👥 21 Developer Profiles**: Pre-configured file extension sets for different developer types
+- **🔒 Safe Operations**: Automatic backups before config modifications, no sudo required
+- **🎯 Interactive Menu**: User-friendly question-answer system with progress indicators
+- **🛠️ duti Integration**: Professional macOS file association management
 
-- macOS 10.15 (Catalina) veya üzeri
-- Python 3.6+
-- Visual Studio Code
-- Homebrew (duti kurulumu için)
-- duti (otomatik kurulabilir)
+## Table of Contents
 
-## Kurulum
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Usage Guide](#usage-guide)
+- [Developer Profiles](#developer-profiles)
+- [Language Support](#language-support)
+- [Technical Details](#technical-details)
+- [Security](#security)
+- [Troubleshooting](#troubleshooting)
+- [Uninstallation](#uninstallation)
+- [Contributing](#contributing)
+- [License](#license)
 
-### 1. Repository'yi Klonlayın
+## Requirements
+
+- **Operating System**: macOS 10.15 (Catalina) or later
+- **Python**: Version 3.6 or higher (pre-installed on macOS)
+- **Visual Studio Code**: [Download here](https://code.visualstudio.com/)
+- **Homebrew**: For duti installation (script can guide you through this)
+- **duti**: File association tool (automatically installable via script)
+
+## Installation
+
+### Option 1: Quick Install
 
 ```bash
+# Clone the repository
 git clone https://github.com/yourusername/vscode-setup.git
 cd vscode-setup
+
+# Make executable
+chmod +x vscode-setup.py
+
+# Run
+./vscode-setup.py
 ```
 
-### 2. Script'i Çalıştırılabilir Yapın
+### Option 2: Direct Download
 
 ```bash
+# Download the script
+curl -O https://raw.githubusercontent.com/yourusername/vscode-setup/main/vscode-setup.py
+
+# Make executable
 chmod +x vscode-setup.py
+
+# Run
+python3 vscode-setup.py
 ```
 
-### 3. Script'i Çalıştırın
+## Quick Start
+
+**One-liner:**
 
 ```bash
 python3 vscode-setup.py
 ```
 
-veya
+The script will guide you through:
+1. Finding your VS Code installation
+2. Configuring your shell PATH
+3. Selecting your developer profile
+4. Setting up file associations
 
-```bash
-./vscode-setup.py
+## Usage Guide
+
+### Step-by-Step Process
+
+#### Step 1: VS Code Location Detection
 ```
+[##----------] 20% - Detecting VS Code location...
 
-## Kullanım
-
-Script çalıştırıldığında size adım adım sorular soracaktır:
-
-### Adım 1: VS Code Lokasyonu
-```
-[##----------] 20% - VS Code lokasyonu tespit ediliyor...
-
-✓ VS Code bulundu: /Applications/Visual Studio Code.app
-Bu lokasyonu kullanmak ister misiniz? (E/h):
-```
-
-### Adım 2: Shell Tespit ve PATH Yapılandırması
-```
-[####--------] 40% - Shell tespit ediliyor ve PATH yapılandırması...
-
-✓ Shell tespit edildi: zsh
-
-VS Code'un komut satırı aracını (code) PATH'e eklemek ister misiniz?
-Shell: zsh
-Config dosyası: /Users/kullanici/.zprofile
-
-PATH'e eklensin mi? (E/h):
-```
-
-### Adım 3: duti Kontrolü
-```
-⚠️  duti aracı bulunamadı!
-duti, macOS'ta varsayılan dosya açıcıları ayarlamak için gereklidir.
-Homebrew kullanarak kurulum yapılabilir: brew install duti
-
-duti'yi şimdi kurmak ister misiniz? (E/h):
-```
-
-### Adım 4: Meslek Profili Seçimi
-```
-[######------] 60% - Meslek profili seçiliyor...
-
-👤 Meslek Profili Seçimi
+📍 VS Code Location
 ------------------------------------------------------------
-Hangi geliştirici profiline uygunuz? (Numarasını girin)
+✓ VS Code found: /Applications/Visual Studio Code.app
+Would you like to use this location? (Y/n):
+```
 
-   1. iOS Developer                              (12 uzantı)
-   2. Android Developer                          (7 uzantı)
-   3. Frontend Developer                         (21 uzantı)
-   4. Backend Developer - Python                 (9 uzantı)
-   5. Backend Developer - Java                   (8 uzantı)
+- Script auto-detects VS Code
+- Option to specify custom location
+- Press Enter to accept default
+
+#### Step 2: Shell Detection and PATH Configuration
+```
+[####--------] 40% - Detecting shell and configuring PATH...
+
+✓ Shell detected: zsh
+
+🛠️  PATH Configuration
+------------------------------------------------------------
+Would you like to add VS Code command line tool (code) to PATH?
+Shell: zsh
+Config file: /Users/username/.zprofile
+
+Add to PATH? (Y/n):
+```
+
+- Automatic shell detection (bash/zsh)
+- Safe backup before modifications
+- Optional PATH configuration
+
+#### Step 3: duti Installation Check
+```
+⚠️  duti tool not found!
+------------------------------------------------------------
+duti is required to set default file handlers on macOS.
+It can be installed using Homebrew: brew install duti
+
+Would you like to install duti now? (Y/n):
+```
+
+- Automatic duti presence check
+- Guided installation via Homebrew
+- User confirmation before installation
+
+#### Step 4: Developer Profile Selection
+```
+[######------] 60% - Selecting developer profile...
+
+👤 Developer Profile Selection
+------------------------------------------------------------
+Which developer profile fits you? (Enter number)
+
+   1. iOS Developer                              (12 extensions)
+   2. Android Developer                          (7 extensions)
+   3. Frontend Developer                         (21 extensions)
+   4. Backend Developer - Python                 (9 extensions)
+   5. Backend Developer - Java                   (8 extensions)
    ...
+  21. C/C++ Developer                            (11 extensions)
 
-Seçiminiz (1-20):
+  These common files will also open with VS Code in all profiles:
+  .txt, .md, .markdown, .rst, .json, .json5, .yaml, .yml, .toml, .xml...
+  (Total 24 common file types)
+
+Your choice (1-21):
 ```
 
-### Adım 5: Dosya İlişkilendirmeleri
+- 21 specialized developer profiles
+- Profile-specific file extensions
+- 24 common file types included in all profiles
+
+#### Step 5: File Association Setup
 ```
-[########----] 80% - Dosya ilişkilendirmeleri ayarlanıyor...
+[########----] 80% - Setting file associations...
 
-⚙️  Dosya İlişkilendirmeleri Ayarlanıyor...
-Profil: Frontend Developer
-Toplam 45 dosya türü ayarlanacak
+⚙️  Setting File Associations...
+Profile: Frontend Developer
+Total 45 file types to be set
 
-  [100%] Tamamlandı!
+  [100%] Completed!
 
-✓ 45/45 dosya türü başarıyla ayarlandı
+✓ 45/45 file types successfully set
 ```
 
-### Tamamlanma
+- Real-time progress indicator
+- Batch file association processing
+- Error reporting for failed associations
+
+#### Completion
 ```
-[############] 100% - ✓ Tüm işlemler tamamlandı!
+[############] 100% - ✓ All operations completed!
 
 ============================================================
-  🎉 Kurulum Tamamlandı!
+  🎉 Setup Completed!
 ============================================================
-Profil: Frontend Developer
-VS Code Lokasyonu: /Applications/Visual Studio Code.app
-Başarılı İlişkilendirme: 45 dosya türü
+Profile: Frontend Developer
+VS Code Location: /Applications/Visual Studio Code.app
+Successful Associations: 45 file types
 
-💡 Artık ilgili dosyaları çift tıklayarak VS Code'da açabilirsiniz!
+💡 You can now open files by double-clicking them in VS Code!
 ```
 
-## Meslek Profilleri
+## Developer Profiles
 
-Script aşağıdaki meslek profillerini destekler:
+### Available Profiles
 
-| # | Profil | Özel Uzantılar | Açıklama |
-|---|--------|----------------|----------|
-| 1 | **iOS Developer** | `.swift`, `.m`, `.mm`, `.h`, `.plist`, `.storyboard`, `.xib` | Swift, Objective-C ve iOS özel dosyaları |
-| 2 | **Android Developer** | `.java`, `.kt`, `.kts`, `.xml`, `.gradle` | Java, Kotlin ve Android özel dosyaları |
-| 3 | **Frontend Developer** | `.js`, `.jsx`, `.ts`, `.tsx`, `.html`, `.css`, `.scss`, `.vue` | Web frontend teknolojileri |
-| 4 | **Backend Developer - Python** | `.py`, `.pyw`, `.pyx`, `.ipynb`, `requirements.txt` | Python ve ilgili dosyalar |
-| 5 | **Backend Developer - Java** | `.java`, `.jar`, `.jsp`, `.gradle`, `pom.xml` | Java backend teknolojileri |
-| 6 | **Backend Developer - Node.js** | `.js`, `.mjs`, `.ts`, `package.json`, `yarn.lock` | Node.js backend |
-| 7 | **Backend Developer - Go** | `.go`, `.mod`, `go.mod`, `go.sum` | Go programlama |
-| 8 | **Backend Developer - Ruby** | `.rb`, `.rake`, `Gemfile`, `Rakefile` | Ruby ve Rails |
+| # | Profile | Key Extensions | Description |
+|---|---------|----------------|-------------|
+| 1 | **iOS Developer** | `.swift`, `.m`, `.mm`, `.h`, `.plist`, `.storyboard` | Swift, Objective-C, iOS-specific files |
+| 2 | **Android Developer** | `.java`, `.kt`, `.kts`, `.xml`, `.gradle` | Java, Kotlin, Android project files |
+| 3 | **Frontend Developer** | `.js`, `.jsx`, `.ts`, `.tsx`, `.html`, `.css`, `.vue` | Web frontend technologies |
+| 4 | **Backend Developer - Python** | `.py`, `.pyw`, `.ipynb`, `requirements.txt` | Python development |
+| 5 | **Backend Developer - Java** | `.java`, `.jar`, `.jsp`, `pom.xml` | Java backend development |
+| 6 | **Backend Developer - Node.js** | `.js`, `.mjs`, `.ts`, `package.json` | Node.js backend |
+| 7 | **Backend Developer - Go** | `.go`, `.mod`, `go.mod`, `go.sum` | Go programming |
+| 8 | **Backend Developer - Ruby** | `.rb`, `.rake`, `Gemfile`, `Rakefile` | Ruby and Rails |
 | 9 | **Backend Developer - PHP** | `.php`, `.phtml`, `composer.json` | PHP backend |
-| 10 | **Backend Developer - Rust** | `.rs`, `Cargo.toml`, `Cargo.lock` | Rust programlama |
-| 11 | **Full Stack Developer** | JS, TS, Python, Java, Ruby, PHP, Go, HTML, CSS, SQL | Tüm stack teknolojileri |
-| 12 | **Data Scientist** | `.py`, `.ipynb`, `.r`, `.R`, `.csv`, `.sql`, `.h5`, `.pkl` | Data science ve analiz |
-| 13 | **Machine Learning Engineer** | `.py`, `.ipynb`, `.h5`, `.onnx`, `.pb`, `.pt`, `.pth` | ML model ve notebook dosyaları |
-| 14 | **DevOps Engineer** | `.yaml`, `.yml`, `.sh`, `Dockerfile`, `.tf`, `Jenkinsfile` | DevOps ve CI/CD |
+| 10 | **Backend Developer - Rust** | `.rs`, `Cargo.toml`, `Cargo.lock` | Rust development |
+| 11 | **Full Stack Developer** | JS, TS, Python, Java, Ruby, PHP, Go, HTML, CSS, SQL | All-stack technologies |
+| 12 | **Data Scientist** | `.py`, `.ipynb`, `.r`, `.R`, `.csv`, `.sql`, `.h5` | Data science and analysis |
+| 13 | **Machine Learning Engineer** | `.py`, `.ipynb`, `.h5`, `.onnx`, `.pb`, `.pt` | ML models and notebooks |
+| 14 | **DevOps Engineer** | `.yaml`, `.yml`, `.sh`, `Dockerfile`, `.tf` | DevOps and CI/CD |
 | 15 | **Cloud Engineer** | `.yaml`, `.yml`, `.tf`, `.bicep`, `.arm` | Cloud infrastructure |
-| 16 | **Security Engineer** | `.py`, `.sh`, `.yaml`, `.pcap`, `.pem`, `.crt` | Security ve network |
-| 17 | **Game Developer** | `.cs`, `.cpp`, `.shader`, `.glsl`, `.unity`, `.gd` | Game engine dosyaları |
-| 18 | **Embedded Systems Developer** | `.c`, `.cpp`, `.h`, `.s`, `.asm`, `.ino`, `.hex` | Embedded ve IoT |
-| 19 | **Mobile Developer (Cross-platform)** | `.dart`, `.js`, `.jsx`, `.ts`, `pubspec.yaml`, `app.json` | Flutter, React Native |
-| 20 | **Database Developer** | `.sql`, `.plsql`, `.mysql`, `.sqlite`, `.cql`, `.mongo` | Database scripting |
-| 21 | **C/C++ Developer** | `.c`, `.cpp`, `.h`, `.hpp`, `CMakeLists.txt`, `Makefile` | C ve C++ programlama |
+| 16 | **Security Engineer** | `.py`, `.sh`, `.yaml`, `.pcap`, `.pem` | Security and networking |
+| 17 | **Game Developer** | `.cs`, `.cpp`, `.shader`, `.glsl`, `.unity` | Game engine files |
+| 18 | **Embedded Systems Developer** | `.c`, `.cpp`, `.h`, `.s`, `.asm`, `.ino` | Embedded and IoT |
+| 19 | **Mobile Developer (Cross-platform)** | `.dart`, `.js`, `.ts`, `pubspec.yaml` | Flutter, React Native |
+| 20 | **Database Developer** | `.sql`, `.plsql`, `.mysql`, `.sqlite` | Database scripting |
+| 21 | **C/C++ Developer** | `.c`, `.cpp`, `.h`, `CMakeLists.txt` | C and C++ programming |
 
-### Genel Dosyalar (Tüm Profillerde)
+### Common Files (Included in All Profiles)
 
-Her profil seçiminde aşağıdaki genel dosya türleri de VS Code ile açılacak şekilde ayarlanır:
+Every profile includes these 24 common file types:
 
-- **Metin**: `.txt`, `.md`, `.markdown`, `.rst`
-- **Yapılandırma**: `.json`, `.json5`, `.yaml`, `.yml`, `.toml`, `.xml`, `.ini`, `.conf`, `.config`
-- **Environment**: `.env`
-- **Log**: `.log`
-- **Git**: `.gitignore`, `.gitattributes`
-- **Editor**: `.editorconfig`
-- **Docker**: `.dockerignore`, `Dockerfile`
-- **Build**: `Makefile`, `CMakeLists.txt`
-- **Dokümantasyon**: `README`, `LICENSE`, `CHANGELOG`
+**Text Files:**
+- `.txt`, `.md`, `.markdown`, `.rst`
 
-**Toplam**: 24 genel dosya türü
+**Configuration:**
+- `.json`, `.json5`, `.yaml`, `.yml`, `.toml`, `.xml`, `.ini`, `.conf`, `.config`
 
-## Teknik Detaylar
+**Development:**
+- `.env`, `.log`, `.gitignore`, `.gitattributes`, `.editorconfig`
 
-### Shell Tespit
+**Containers & Build:**
+- `.dockerignore`, `Dockerfile`, `Makefile`
 
-Script otomatik olarak kullanıcının shell'ini tespit eder:
+**Documentation:**
+- `README`, `LICENSE`, `CHANGELOG`
 
-- **zsh** için: `~/.zprofile` düzenlenir
-- **bash** için: `~/.bash_profile` düzenlenir
+## Language Support
 
-### PATH Ekleme
+The script automatically detects your system language and displays all interface text in your preferred language.
 
-VS Code CLI path'i:
+### Supported Languages
+
+| Language | Code | Native Name | Auto-Detect |
+|----------|------|-------------|-------------|
+| English | `en` | English | ✅ Default |
+| Turkish | `tr` | Türkçe | ✅ |
+| Spanish | `es` | Español | ✅ |
+| German | `de` | Deutsch | ✅ |
+| French | `fr` | Français | ✅ |
+| Russian | `ru` | Русский | ✅ |
+| Japanese | `ja` | 日本語 | ✅ |
+| Arabic | `ar` | العربية | ✅ |
+
+### How Language Detection Works
+
+```python
+# Automatically detects from macOS system locale
+# Example: tr_TR → Turkish interface
+# Example: en_US → English interface
+# Example: ja_JP → Japanese interface
+```
+
+If your system language is not supported, the script defaults to English.
+
+## Technical Details
+
+### Shell Configuration
+
+The script automatically detects and configures the appropriate shell:
+
+**For zsh (macOS 10.15+):**
+- Modifies: `~/.zprofile`
+- Adds PATH entry for VS Code CLI
+
+**For bash (macOS < 10.15):**
+- Modifies: `~/.bash_profile`
+- Adds PATH entry for VS Code CLI
+
+### PATH Configuration
+
+**VS Code CLI Path:**
 ```
 /Applications/Visual Studio Code.app/Contents/Resources/app/bin
 ```
 
-Config dosyasına eklenen satır:
+**Added to config file:**
 ```bash
 # VS Code CLI - Added by vscode-setup.py on 2025-01-09
 export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
 ```
 
-### Yedekleme
+**Activate immediately:**
+```bash
+# For zsh
+source ~/.zprofile
 
-Config dosyası değiştirilmeden önce otomatik yedeklenir:
+# For bash
+source ~/.bash_profile
+```
+
+### Backup System
+
+Before any modification, the script creates timestamped backups:
+
 ```
 ~/.zprofile.backup_20250109_143022
+~/.bash_profile.backup_20250109_143022
 ```
 
-### duti Kullanımı
+### File Association Method
 
-Her dosya türü için şu komut çalıştırılır:
-```bash
-duti -s com.microsoft.VSCode .uzanti all
-```
+Uses `duti` for reliable file association management:
 
-Örnek:
 ```bash
+# General format
+duti -s com.microsoft.VSCode .extension all
+
+# Examples
 duti -s com.microsoft.VSCode .py all
 duti -s com.microsoft.VSCode .js all
+duti -s com.microsoft.VSCode .md all
 ```
 
-## Güvenlik
+### VS Code Bundle Identifier
 
-- ✅ Config dosyaları değiştirilmeden önce yedeklenir
-- ✅ PATH'e duplicate ekleme kontrol edilir
-- ✅ Sadece kullanıcı home directory'sine yazılır (sudo gerektirmez)
-- ✅ Tüm işlemler kullanıcı onayı ile yapılır
-- ✅ İşlem geri alınabilir (backup dosyalarından)
+```
+com.microsoft.VSCode
+```
 
-## Geri Alma
+## Security
 
-Eğer değişiklikleri geri almak isterseniz:
+### Safety Features
 
-### 1. PATH Değişikliğini Geri Al
+✅ **No sudo required** - All operations in user space
+✅ **Automatic backups** - Config files backed up before modification
+✅ **Duplicate prevention** - Checks for existing PATH entries
+✅ **User confirmation** - Every operation requires approval
+✅ **Reversible changes** - Easy rollback via backups
+✅ **Read-only detection** - Only modifies user-owned files
 
+### What Gets Modified
+
+**Modified Files:**
+- Shell config file (`~/.zprofile` or `~/.bash_profile`)
+- macOS LaunchServices database (via duti)
+
+**NOT Modified:**
+- System files
+- Application binaries
+- Other user preferences
+
+### Permissions
+
+**Required:**
+- Read access to `/Applications`
+- Write access to home directory (`~`)
+
+**NOT Required:**
+- Administrator (sudo) privileges
+- System file modifications
+
+## Troubleshooting
+
+### VS Code Not Found
+
+**Solution 1: Standard Installation**
 ```bash
-# Backup dosyasını geri yükle
-cp ~/.zprofile.backup_TIMESTAMP ~/.zprofile
-
-# veya manuel olarak silme
-nano ~/.zprofile
-# "VS Code CLI - Added by vscode-setup.py" satırını sil
+# Install VS Code to standard location
+/Applications/Visual Studio Code.app
 ```
 
-### 2. Dosya İlişkilendirmelerini Sıfırla
+**Solution 2: Manual Path**
+- Run script
+- When prompted, enter custom path
+- Example: `/Users/username/Apps/Visual Studio Code.app`
 
-macOS varsayılanlarına dönmek için Finder'dan:
-1. Dosyaya sağ tıklayın
-2. "Get Info" seçin
-3. "Open with" bölümünden başka bir uygulama seçin
-4. "Change All..." ile tüm dosyalar için uygulayın
+### duti Not Installed
 
-## Sorun Giderme
-
-### duti Kurulu Değil
-
+**Install via Homebrew:**
 ```bash
 brew install duti
 ```
 
-### Homebrew Kurulu Değil
-
+**Install Homebrew first (if needed):**
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-### VS Code Bulunamıyor
+### PATH Not Working
 
-VS Code'u standart lokasyona kurun:
-```
-/Applications/Visual Studio Code.app
-```
-
-veya script çalıştırıldığında manuel olarak lokasyonu belirtin.
-
-### Shell Tespit Edilemiyor
-
-Manuel olarak belirtmek için script'i düzenleyin:
-```python
-self.shell_type = 'zsh'  # veya 'bash'
-```
-
-### PATH Çalışmıyor
-
-Yeni terminal penceresi açın veya:
+**Reload shell configuration:**
 ```bash
-source ~/.zprofile  # zsh için
-source ~/.bash_profile  # bash için
+# For zsh
+source ~/.zprofile
+
+# For bash
+source ~/.bash_profile
+
+# Or open a new terminal window
 ```
 
-### Dosya İlişkilendirmeleri Çalışmıyor
+**Verify PATH:**
+```bash
+echo $PATH | grep "Visual Studio Code"
+```
 
-Launch Services veritabanını yenileyin:
+**Test VS Code CLI:**
+```bash
+code --version
+```
+
+### File Associations Not Working
+
+**Rebuild LaunchServices database:**
 ```bash
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
 ```
 
-## Katkıda Bulunma
+**Manual association:**
+1. Right-click any file
+2. Select "Get Info"
+3. Under "Open with", select VS Code
+4. Click "Change All..."
 
-1. Fork edin
-2. Feature branch oluşturun (`git checkout -b feature/yeniOzellik`)
-3. Commit edin (`git commit -m 'Yeni özellik: XYZ'`)
-4. Push edin (`git push origin feature/yeniOzellik`)
-5. Pull Request açın
+### Shell Not Detected
 
-## Lisans
+**Check current shell:**
+```bash
+echo $SHELL
+```
 
-Bu proje MIT lisansı altında lisanslanmıştır.
+**Manually specify in script:**
+```python
+# Edit vscode-setup.py
+self.shell_type = 'zsh'  # or 'bash'
+```
 
-## İletişim
+### Permission Denied Errors
 
-Sorularınız ve önerileriniz için issue açabilirsiniz.
+**Make script executable:**
+```bash
+chmod +x vscode-setup.py
+```
 
-## Sürüm Geçmişi
+**Check file ownership:**
+```bash
+ls -la ~/.zprofile
+```
+
+## Uninstallation
+
+### Remove PATH Entry
+
+**Option 1: Restore from backup**
+```bash
+# Find your backup file
+ls -la ~ | grep backup
+
+# Restore it
+cp ~/.zprofile.backup_TIMESTAMP ~/.zprofile
+
+# Reload
+source ~/.zprofile
+```
+
+**Option 2: Manual removal**
+```bash
+# Edit config file
+nano ~/.zprofile  # or ~/.bash_profile
+
+# Remove lines between:
+# VS Code CLI - Added by vscode-setup.py
+# export PATH="...Visual Studio Code..."
+
+# Save and reload
+source ~/.zprofile
+```
+
+### Reset File Associations
+
+**Via Finder:**
+1. Right-click file type (e.g., `.py` file)
+2. Select "Get Info"
+3. Under "Open with", select different app
+4. Click "Change All..."
+
+**Via duti:**
+```bash
+# Set to default app (e.g., TextEdit for .txt)
+duti -s com.apple.TextEdit .txt all
+```
+
+### Complete Cleanup
+
+```bash
+# Remove backups
+rm ~/.zprofile.backup_*
+rm ~/.bash_profile.backup_*
+
+# Remove downloaded script
+rm vscode-setup.py
+
+# Rebuild LaunchServices
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
+```
+
+## Contributing
+
+Contributions are welcome! Here's how you can help:
+
+### Reporting Issues
+
+1. Check [existing issues](https://github.com/yourusername/vscode-setup/issues)
+2. Create detailed bug report with:
+   - macOS version
+   - Python version
+   - Shell type (bash/zsh)
+   - Error messages
+   - Steps to reproduce
+
+### Suggesting Features
+
+1. Open an issue with `[Feature Request]` prefix
+2. Describe the feature and use case
+3. Explain why it would be useful
+
+### Pull Requests
+
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Make your changes
+4. Test thoroughly on macOS
+5. Commit: `git commit -m 'Add amazing feature'`
+6. Push: `git push origin feature/amazing-feature`
+7. Open Pull Request
+
+### Development Guidelines
+
+- Follow existing code style
+- Add comments for complex logic
+- Test on multiple macOS versions if possible
+- Update README if adding features
+
+## FAQ
+
+**Q: Does this work on Windows or Linux?**
+A: No, this script is specifically designed for macOS and uses macOS-specific tools (duti, LaunchServices).
+
+**Q: Will this break my existing file associations?**
+A: No, it only changes associations for the file types you select. Other associations remain unchanged.
+
+**Q: Can I run this multiple times?**
+A: Yes, the script is idempotent and safe to run multiple times. It checks for existing configurations.
+
+**Q: Do I need to restart my Mac?**
+A: No restart required. You only need to open a new terminal window for PATH changes.
+
+**Q: Can I add custom file extensions?**
+A: Yes, edit the `DEVELOPER_PROFILES` dictionary in the script to add custom extensions.
+
+**Q: How do I update to a new version?**
+A: Pull the latest changes with `git pull` or download the new version and run it.
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- [duti](https://github.com/moretension/duti) - macOS file association tool
+- [Visual Studio Code](https://code.visualstudio.com/) - Excellent code editor
+- macOS developer community
+
+## Version History
 
 ### v1.0.0 (2025-01-09)
-- İlk sürüm
-- 20+ meslek profili desteği
-- Otomatik VS Code tespit
-- Shell tespit ve PATH yönetimi
-- Progress bar gösterimi
-- duti entegrasyonu
-- Interactive menü sistemi
-- Güvenli config dosyası yönetimi
-
-## Teşekkürler
-
-- [duti](https://github.com/moretension/duti) - macOS dosya ilişkilendirme aracı
-- [Visual Studio Code](https://code.visualstudio.com/) - Harika bir editör
-- macOS geliştirici topluluğuna
+- Initial release
+- 21 developer profiles
+- 8 language support
+- Automatic VS Code detection
+- Shell detection and PATH management
+- Progress bar visualization
+- duti integration
+- Interactive menu system
+- Safe config file management
+- Automatic backup system
 
 ---
 
-**Not**: Bu script yalnızca macOS için tasarlanmıştır. Windows veya Linux desteği bulunmamaktadır.
+**Note:** This script is designed exclusively for macOS. Windows and Linux are not supported.
+
+**Platform:** macOS 10.15+ (Catalina, Big Sur, Monterey, Ventura, Sonoma)
+**Python:** 3.6+
+**Dependencies:** duti (auto-installable)
