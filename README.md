@@ -48,8 +48,8 @@ An interactive Python script for macOS that sets Visual Studio Code as the defau
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/vscode-setup.git
-cd vscode-setup
+git clone https://github.com/yourusername/vscode-default.git
+cd vscode-default
 
 # Make executable
 chmod +x vscode-setup.py
@@ -62,7 +62,7 @@ chmod +x vscode-setup.py
 
 ```bash
 # Download the script
-curl -O https://raw.githubusercontent.com/yourusername/vscode-setup/main/vscode-setup.py
+curl -O https://raw.githubusercontent.com/yourusername/vscode-default/main/vscode-setup.py
 
 # Make executable
 chmod +x vscode-setup.py
@@ -517,7 +517,7 @@ Contributions are welcome! Here's how you can help:
 
 ### Reporting Issues
 
-1. Check [existing issues](https://github.com/yourusername/vscode-setup/issues)
+1. Check [existing issues](https://github.com/yourusername/vscode-default/issues)
 2. Create detailed bug report with:
    - macOS version
    - Python version
