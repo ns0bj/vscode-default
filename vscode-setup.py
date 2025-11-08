@@ -469,8 +469,7 @@ class VSCodeSetup:
                 subprocess.run(
                     ['duti', '-s', self.VSCODE_BUNDLE_ID, ext, 'all'],
                     check=True,
-                    capture_output=True,
-                    stderr=subprocess.STDOUT
+                    capture_output=True
                 )
                 success_count += 1
             except subprocess.CalledProcessError:
